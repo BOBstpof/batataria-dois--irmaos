@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Batataria Dois Irmãos — Delivery</title>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -29,7 +30,6 @@
       border-bottom: 1px solid rgba(249, 115, 22, 0.22);
     }
 
-    /* Mesmo fundo da oferta do dia Big N, sem quadro girando, com palitos de batata frita caindo */
     .hero-batatas {
       position: relative;
       overflow: hidden;
@@ -66,27 +66,66 @@
       }
     }
 
-    /* Destaque 3D da Batata Big N na Oferta do Dia */
+    /* Faixa continua em direcao unica com repeticao em loop sem espaco */
+    .faixa-palavras-wrap {
+      width: 100%;
+      max-width: 24rem;
+      overflow: hidden;
+      border-radius: 9999px;
+      padding: 0.25rem 0.65rem;
+      background: rgba(14, 10, 7, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .faixa-palavras-pista {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      animation: girarDirecaoUnica 9s linear infinite;
+      will-change: transform;
+    }
+    .faixa-palavras-bloco {
+      display: inline-block;
+      padding-right: 1.25rem;
+    }
+    .faixa-palavras-pista.cor-amarelo {
+      color: #facc15;
+      text-shadow: 0 0 10px rgba(250, 204, 21, 0.35);
+    }
+    .faixa-palavras-pista.cor-verde {
+      color: #4ade80;
+      text-shadow: 0 0 10px rgba(74, 222, 128, 0.35);
+    }
+    @keyframes girarDirecaoUnica {
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
     .vitrine-bign {
-      perspective: 900px;
       background:
         radial-gradient(circle at 82% 38%, rgba(250, 204, 21, 0.24), transparent 45%),
         linear-gradient(125deg, #9a3412 0%, #ea580c 48%, #d97706 100%);
       box-shadow: 0 18px 34px -14px rgba(249, 115, 22, 0.55);
     }
-    .img-bign-3d {
-      mix-blend-mode: screen;
-      transform: translateY(-8px) scale(1.12) rotate(-2deg);
-      filter: drop-shadow(0 18px 18px rgba(0, 0, 0, 0.65)) contrast(1.08) saturate(1.15);
-      animation: flutuarBigN3D 3.2s ease-in-out infinite;
+    .quadro-oferta-img {
+      background-color: #140f0c;
+      border: 2px solid rgba(253, 224, 71, 0.45);
+      border-radius: 1rem;
+      box-shadow: 0 10px 22px -10px rgba(0, 0, 0, 0.75);
+      overflow: hidden;
     }
-    @keyframes flutuarBigN3D {
-      0%, 100% {
-        transform: translateY(-6px) translateZ(12px) scale(1.1) rotate(-2deg);
-      }
-      50% {
-        transform: translateY(-15px) translateZ(24px) scale(1.15) rotate(1.5deg);
-      }
+    .img-oferta-estatica {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
     .badge-animado-bign {
       display: inline-flex;
@@ -145,13 +184,28 @@
       color: #ecfdf5;
       box-shadow: 0 8px 20px -10px rgba(34, 197, 94, 0.55);
     }
+
+    .btn-cidade {
+      border-radius: 0.85rem;
+      border: 1.5px solid rgba(249, 115, 22, 0.28);
+      background-color: #151210;
+      color: #fef3c7;
+      transition: all 0.16s ease;
+    }
+    .btn-cidade:hover {
+      border-color: rgba(250, 204, 21, 0.55);
+    }
+    .btn-cidade.ativo {
+      border-color: #facc15;
+      background: linear-gradient(145deg, rgba(234, 88, 12, 0.34), rgba(217, 119, 6, 0.22));
+      color: #ffffff;
+      box-shadow: 0 6px 16px -8px rgba(250, 204, 21, 0.5);
+    }
   </style>
 </head>
 <body class="min-h-screen pb-28">
-  <!-- CABEÇALHO ORGANIZADO PARA CELULAR -->
   <header class="topo-preto px-4 pt-3 pb-3 sticky top-0 z-20">
     <div class="max-w-3xl mx-auto space-y-3">
-      <!-- Bloco central: Logo em cima e Nome embaixo com fundo da Big N e palitos de batata frita caindo -->
       <div id="heroBatatasBox" class="hero-batatas py-5 px-4">
         <div id="chuvaBatatas" class="absolute inset-0 pointer-events-none" aria-hidden="true"></div>
         <div class="relative z-10 flex flex-col items-center justify-center text-center gap-2">
@@ -162,19 +216,23 @@
                 <span id="logoFallback">BD</span>
               </div>
             </div>
-            <!-- Bolinha indicadora ao redor da logo: verde quando online/aberta -->
             <span id="bolinhaLogoStatus" title="Loja online" class="w-4 h-4 rounded-full bg-emerald-500 border-2 border-[#120e0b] shadow-md shadow-emerald-500/60 absolute -top-1 -right-1"></span>
           </div>
           <h1 id="nomeLojaHeader" class="font-black text-xl tracking-tight text-white drop-shadow">Batataria Dois Irmãos</h1>
           <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-3 py-0.5 rounded-full bg-black/30 text-amber-200 border border-amber-300/30">
             Crocantes na hora • Delivery
           </span>
+          <div id="faixaPalavrasBox" class="faixa-palavras-wrap mt-0.5">
+            <div id="faixaPalavrasTexto" class="faixa-palavras-pista cor-amarelo">
+              <span class="faixa-palavras-bloco">BIG N • BIG JOVEM • BIG FOME • BIG GG</span>
+              <span class="faixa-palavras-bloco" aria-hidden="true">BIG N • BIG JOVEM • BIG FOME • BIG GG</span>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Barra inferior do topo: Status da loja à esquerda, Admin e Carrinho separados no canto -->
       <div class="flex items-center justify-between gap-2 pt-1">
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
           <div id="statusLojaBadge" class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/35">
             <span id="statusPonto" class="w-2 h-2 rounded-full bg-emerald-400"></span>
             <span id="statusTexto">Loja aberta</span>
@@ -197,20 +255,18 @@
   </header>
 
   <main class="max-w-3xl mx-auto px-4 pt-4 space-y-5">
-    <!-- AVISO QUANDO A LOJA ESTÁ FECHADA -->
     <section id="avisoLojaFechada" class="hidden rounded-2xl bg-rose-950/60 border border-rose-500/45 p-4 text-center space-y-1">
       <p class="font-extrabold text-rose-300 text-sm">Loja fechada no momento</p>
       <p class="text-xs text-rose-100/80">O cardápio está disponível para consulta, mas novos pedidos estão pausados no instante.</p>
     </section>
 
-    <!-- OFERTA DO DIA + DESTAQUE 3D DA BATATA BIG N -->
     <section id="bannerPromocao" class="vitrine-bign rounded-2xl p-4 sm:p-5 text-white border border-amber-300/35">
       <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
         <div class="space-y-2 text-center sm:text-left flex-1">
           <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
             <span class="text-[11px] uppercase tracking-wider font-extrabold bg-black/30 px-2.5 py-0.5 rounded-full">Oferta do dia</span>
             <span id="seloAnimadoBigN" class="badge-animado-bign text-[11px] font-black uppercase tracking-wider px-3 py-0.5 rounded-full">
-              ⚡ MAIS PEDIDA • BIG N
+              MAIS PEDIDA • BIG N
             </span>
           </div>
           <h2 id="bannerTitulo" class="text-xl sm:text-2xl font-black drop-shadow leading-tight">Batata Big N</h2>
@@ -218,31 +274,28 @@
             Calabresa, cheddar cremoso, queijo ralado e batata crocante no pote caprichado.
           </p>
           <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3 pt-1">
-            <span id="precoDestaqueBigN" class="text-lg sm:text-xl font-black text-lime-300 bg-black/35 px-3.5 py-1 rounded-xl border border-lime-300/30">
+            <span id="precoDestaqueBigN" class="text-lg sm:text-xl font-black text-emerald-400 bg-[#120d0a] px-3.5 py-1 rounded-xl border border-emerald-500/45 shadow-sm">
               R$ 59,99
             </span>
-            <button type="button" onclick="pedirBigNDireto()" class="bg-[#120d0a] hover:bg-[#1e1510] text-amber-200 font-extrabold text-xs px-4 py-2 rounded-xl border border-amber-300/40 shadow-md transition">
-              + Pedir Big N agora
+            <button type="button" id="btnPedirOfertaDia" onclick="pedirBigNDireto()" class="bg-[#120d0a] hover:bg-[#1e1510] text-amber-200 font-extrabold text-xs px-4 py-2 rounded-xl border border-amber-300/40 shadow-md transition cursor-pointer">
+              + Pedir agora
             </button>
           </div>
         </div>
 
-        <div class="relative w-36 h-36 sm:w-44 sm:h-44 shrink-0 flex items-center justify-center">
-          <img id="fotoDestaqueBigN" src="" alt="Batata Big N" class="img-bign-3d w-full h-full object-contain select-none" />
+        <div class="quadro-oferta-img w-36 h-36 sm:w-44 sm:h-44 shrink-0 flex items-center justify-center">
+          <img id="fotoDestaqueBigN" src="" alt="Oferta do dia" class="img-oferta-estatica select-none" />
         </div>
       </div>
     </section>
 
-    <!-- CATEGORIAS: BATATAS E BEBIDAS LADO A LADO -->
     <section class="space-y-2.5">
       <div id="listaCategorias" class="grid grid-cols-2 gap-2.5"></div>
       <input id="campoBusca" type="search" oninput="renderizarCatalogo()" placeholder="Buscar batata ou bebida..." class="campo-preto w-full rounded-xl px-4 py-2.5 text-sm placeholder-amber-200/40" />
     </section>
 
-    <!-- PRODUTOS -->
     <section id="listaProdutos" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></section>
 
-    <!-- CONFIRMAÇÃO / LINK DIRETO WHATSAPP -->
     <section id="caixaConfirmacao" class="hidden rounded-2xl bg-[#15110f] border border-emerald-500/50 p-4 space-y-3 shadow-lg">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-emerald-400 text-base">Pedido registrado!</h3>
@@ -261,7 +314,6 @@
     </section>
   </main>
 
-  <!-- BARRA INFERIOR DO CARRINHO -->
   <div id="barraCarrinho" class="fixed bottom-0 inset-x-0 bg-[#100d0b]/95 backdrop-blur border-t border-orange-500/25 p-3 z-20 hidden shadow-2xl">
     <div class="max-w-3xl mx-auto flex items-center justify-between gap-3">
       <div>
@@ -288,16 +340,16 @@
         <button type="button" onclick="fecharModalProduto()" class="text-amber-200/70 hover:text-white px-2 py-1">✕</button>
       </div>
       <div id="mpOpcoes" class="space-y-1.5">
-        <p class="text-xs font-bold text-amber-300 uppercase">Tamanho / Sabor</p>
+        <p id="mpTituloOpcoes" class="text-xs font-bold text-amber-300 uppercase">Tipo</p>
         <div id="mpListaOpcoes" class="space-y-1.5"></div>
       </div>
-      <div id="mpAdicionaisBox" class="space-y-1.5">
+      <div id="mpAdicionaisBox" class="space-y-1.5 hidden">
         <p class="text-xs font-bold text-amber-300 uppercase">Adicionais</p>
         <div id="mpListaAdicionais" class="space-y-1.5"></div>
       </div>
       <div>
         <label class="block text-xs font-bold text-amber-300 uppercase mb-1">Observações</label>
-        <input id="mpObs" type="text" placeholder="Ex.: Sem cebola, sem gelo..." class="campo-preto w-full rounded-xl px-3 py-2 text-sm" />
+        <input id="mpObs" type="text" placeholder="Ex.: Sem gelo..." class="campo-preto w-full rounded-xl px-3 py-2 text-sm" />
       </div>
       <div class="flex items-center justify-between pt-2 border-t border-orange-500/20">
         <div class="flex items-center gap-2">
@@ -328,6 +380,20 @@
           <input id="cliNome" type="text" required placeholder="Nome completo" class="campo-preto rounded-xl px-3 py-2 text-sm" />
           <input id="cliTelefone" type="tel" required placeholder="WhatsApp (ex: 87 99999-9999)" class="campo-preto rounded-xl px-3 py-2 text-sm" />
         </div>
+
+        <div class="space-y-1.5">
+          <label class="block text-xs font-bold uppercase text-amber-300">Em qual cidade você mora?</label>
+          <input id="cliCidade" type="hidden" value="Petrolina" />
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="btnCidadePetrolina" onclick="selecionarCidadeCliente('Petrolina')" class="btn-cidade ativo py-2.5 px-3 text-xs font-extrabold cursor-pointer">
+              Petrolina
+            </button>
+            <button type="button" id="btnCidadeJuazeiro" onclick="selecionarCidadeCliente('Juazeiro')" class="btn-cidade py-2.5 px-3 text-xs font-extrabold cursor-pointer">
+              Juazeiro
+            </button>
+          </div>
+        </div>
+
         <div class="grid grid-cols-3 gap-2.5">
           <input id="cliEndereco" type="text" required placeholder="Rua / Avenida" class="campo-preto col-span-2 rounded-xl px-3 py-2 text-sm" />
           <input id="cliNumero" type="text" required placeholder="Número" class="campo-preto rounded-xl px-3 py-2 text-sm" />
@@ -340,15 +406,34 @@
         <p class="text-xs font-bold uppercase text-amber-400 pt-1">Forma de pagamento</p>
         <input id="pagMetodo" type="hidden" value="PIX" />
         <div class="grid grid-cols-3 gap-2">
-          <button type="button" id="btnPagPIX" onclick="selecionarMetodoPagamento('PIX')" class="card-pagamento ativo p-3 text-center flex flex-col items-center justify-center gap-1 cursor-pointer">
+          <button type="button" id="btnPagPIX" onclick="selecionarMetodoPagamento('PIX')" class="card-pagamento ativo p-3 text-center flex flex-col items-center justify-center gap-1.5 cursor-pointer">
+            <span class="w-8 h-8 rounded-xl bg-teal-500/15 border border-teal-400/35 flex items-center justify-center text-teal-300">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.71 2.29a1 1 0 0 0-1.42 0l-4.24 4.24a3.5 3.5 0 0 0 0 4.95l1.41 1.41 2.83-2.83a1 1 0 0 1 1.42 0l2.83 2.83 1.41-1.41a3.5 3.5 0 0 0 0-4.95l-4.24-4.24Zm0 19.42a1 1 0 0 1-1.42 0l-4.24-4.24a3.5 3.5 0 0 1 0-4.95l1.41-1.41 2.83 2.83a1 1 0 0 0 1.42 0l2.83-2.83 1.41 1.41a3.5 3.5 0 0 1 0 4.95l-4.24 4.24ZM4.93 10.59 3.51 12l1.42 1.41a1.5 1.5 0 0 0 2.12 0l1.41-1.41-1.41-1.41a1.5 1.5 0 0 0-2.12 0Zm14.14 0a1.5 1.5 0 0 0-2.12 0L15.54 12l1.41 1.41a1.5 1.5 0 0 0 2.12 0L20.49 12l-1.42-1.41Z"/>
+              </svg>
+            </span>
             <span class="text-xs font-extrabold">PIX</span>
             <span class="text-[10px] opacity-80">Transferência</span>
           </button>
-          <button type="button" id="btnPagCartao" onclick="selecionarMetodoPagamento('Cartão na entrega')" class="card-pagamento p-3 text-center flex flex-col items-center justify-center gap-1 cursor-pointer">
+          <button type="button" id="btnPagCartao" onclick="selecionarMetodoPagamento('Cartão na entrega')" class="card-pagamento p-3 text-center flex flex-col items-center justify-center gap-1.5 cursor-pointer">
+            <span class="w-8 h-8 rounded-xl bg-amber-400/15 border border-amber-300/35 flex items-center justify-center text-amber-300">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="5" width="20" height="14" rx="2.5"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+                <line x1="6" y1="15" x2="11" y2="15"></line>
+              </svg>
+            </span>
             <span class="text-xs font-extrabold">Cartão</span>
-            <span class="text-[10px] opacity-80">Crédito/Débito</span>
+            <span class="text-[10px] opacity-80">Na entrega</span>
           </button>
-          <button type="button" id="btnPagDinheiro" onclick="selecionarMetodoPagamento('Dinheiro')" class="card-pagamento p-3 text-center flex flex-col items-center justify-center gap-1 cursor-pointer">
+          <button type="button" id="btnPagDinheiro" onclick="selecionarMetodoPagamento('Dinheiro')" class="card-pagamento p-3 text-center flex flex-col items-center justify-center gap-1.5 cursor-pointer">
+            <span class="w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-400/35 flex items-center justify-center text-emerald-300">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                <circle cx="12" cy="12" r="2.5"></circle>
+                <path d="M6 12h.01M18 12h.01"></path>
+              </svg>
+            </span>
             <span class="text-xs font-extrabold">Dinheiro</span>
             <span class="text-[10px] opacity-80">Na entrega</span>
           </button>
@@ -382,9 +467,9 @@
 
         <div class="bg-[#0b0908] rounded-2xl p-3 space-y-1 text-sm border border-orange-500/20">
           <div class="flex justify-between text-amber-100/70"><span>Subtotal</span><span id="resSubtotal">R$ 0,00</span></div>
-          <div class="flex justify-between text-amber-100/70"><span>Taxa de entrega</span><span id="resTaxa">R$ 5,00</span></div>
+          <div class="flex justify-between text-amber-300 font-semibold"><span>Taxa de entrega</span><span id="resTaxa">A combinar</span></div>
           <div class="flex justify-between font-extrabold text-base text-white pt-1 border-t border-orange-500/20">
-            <span>Total</span><span id="resTotal">R$ 0,00</span>
+            <span>Total dos itens</span><span id="resTotal">R$ 0,00</span>
           </div>
         </div>
 
@@ -420,18 +505,29 @@
         <div id="abaAdminProdutos" class="hidden space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-[#1b1512] border border-orange-500/20 p-3 rounded-2xl">
             <input id="novoProdNome" type="text" placeholder="Nome do produto" class="campo-preto rounded-xl px-3 py-2 text-xs" />
-            <select id="novoProdCat" class="campo-preto rounded-xl px-3 py-2 text-xs">
+            <select id="novoProdCat" onchange="aoMudarCategoriaNovoProduto()" class="campo-preto rounded-xl px-3 py-2 text-xs">
               <option value="Batatas">Batatas</option>
               <option value="Bebidas">Bebidas</option>
             </select>
-            <input id="novoProdPreco" type="number" step="0.01" placeholder="Preço (ex: 24.90)" class="campo-preto rounded-xl px-3 py-2 text-xs" />
+            <input id="novoProdPreco" type="text" inputmode="decimal" placeholder="Preço (ex: 24.90)" class="campo-preto rounded-xl px-3 py-2 text-xs" />
+            <div id="novoProdTipoBebidaBox" class="hidden sm:col-span-3 flex flex-wrap items-center gap-3 bg-[#15110f] border border-orange-500/20 rounded-xl px-3 py-2 text-xs">
+              <span class="text-amber-300 font-bold">Tipo da bebida (apenas marcação, sem somar valor):</span>
+              <label class="inline-flex items-center gap-1.5 text-amber-100 cursor-pointer">
+                <input type="radio" name="novoTipoBebida" value="Lata" checked />
+                <span>Lata</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 text-amber-100 cursor-pointer">
+                <input type="radio" name="novoTipoBebida" value="Litro" />
+                <span>Litro</span>
+              </label>
+            </div>
             <input id="novoProdFoto" type="text" placeholder="URL da foto (opcional)" class="campo-preto sm:col-span-2 rounded-xl px-3 py-2 text-xs" />
             <label class="bg-[#261e1a] hover:bg-[#332823] text-white font-semibold rounded-xl px-3 py-2 text-xs text-center border border-orange-500/25 cursor-pointer">
               Enviar foto
               <input id="novoProdArquivo" type="file" accept="image/*" onchange="aoEscolherFotoNovoProduto(event)" class="hidden" />
             </label>
             <input id="novoProdDesc" type="text" placeholder="Descrição curta" class="campo-preto sm:col-span-2 rounded-xl px-3 py-2 text-xs" />
-            <button type="button" onclick="adicionarNovoProduto()" class="bg-gradient-to-r from-orange-600 to-amber-500 text-white font-bold rounded-xl px-3 py-2 text-xs shadow">+ Cadastrar</button>
+            <button type="button" id="btnCadastrarProduto" onclick="adicionarNovoProduto()" class="bg-gradient-to-r from-orange-600 to-amber-500 hover:brightness-110 text-white font-bold rounded-xl px-3 py-2 text-xs shadow cursor-pointer">+ Cadastrar</button>
           </div>
 
           <div id="editorProdutoBox" class="hidden bg-[#1b1512] border border-amber-400/35 rounded-2xl p-3 space-y-2.5 text-xs">
@@ -441,10 +537,21 @@
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <input id="editProdNome" type="text" placeholder="Nome" class="campo-preto rounded-xl px-3 py-2" />
-              <select id="editProdCat" class="campo-preto rounded-xl px-3 py-2">
+              <select id="editProdCat" onchange="aoMudarCategoriaEdicaoProduto()" class="campo-preto rounded-xl px-3 py-2">
                 <option value="Batatas">Batatas</option>
                 <option value="Bebidas">Bebidas</option>
               </select>
+            </div>
+            <div id="editProdTipoBebidaBox" class="hidden flex flex-wrap items-center gap-3 bg-[#15110f] border border-orange-500/20 rounded-xl px-3 py-2">
+              <span class="text-amber-300 font-bold">Tipo da bebida (sem somar valor):</span>
+              <label class="inline-flex items-center gap-1.5 text-amber-100 cursor-pointer">
+                <input type="radio" name="editTipoBebida" value="Lata" checked />
+                <span>Lata</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 text-amber-100 cursor-pointer">
+                <input type="radio" name="editTipoBebida" value="Litro" />
+                <span>Litro</span>
+              </label>
             </div>
             <div class="flex gap-2">
               <input id="editProdFotoUrl" type="text" placeholder="URL da foto ou arquivo" class="campo-preto w-full rounded-xl px-3 py-2" />
@@ -464,7 +571,31 @@
           <div class="bg-amber-400/10 border border-amber-400/30 rounded-2xl p-3 space-y-1.5">
             <p class="font-bold text-amber-300">Para aparecer igual em qualquer celular e link:</p>
             <p class="text-amber-100/85">1. Publique este arquivo em um link <strong>https://</strong> (GitHub Pages, Netlify Drop ou Vercel) e mande esse link para o celular em vez do arquivo solto.</p>
-            <p class="text-amber-100/85">2. Configure o <strong>Firebase Realtime Database</strong> abaixo para atualizar direto na nuvem sem precisar reenviar arquivo, ou use <strong>Baixar HTML atualizado</strong> para salvar tudo dentro do arquivo.</p>
+            <p class="text-amber-100/85">2. Seu <strong>Firebase Realtime Database</strong> sincroniza em tempo real na nuvem, e você também pode usar <strong>Baixar HTML atualizado</strong> para salvar tudo dentro do arquivo.</p>
+          </div>
+
+          <div class="bg-[#1b1512] border border-amber-300/30 rounded-2xl p-3 space-y-2.5">
+            <p class="font-bold text-amber-300 uppercase tracking-wider">Faixa contínua no topo (direção única sem espaço)</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-amber-200/75 mb-1">Ativar ou desativar faixa</label>
+                <select id="cfgFaixaAtiva" class="campo-preto w-full rounded-xl px-3 py-2">
+                  <option value="true">Ativada (aparece no topo)</option>
+                  <option value="false">Desativada (oculta)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-amber-200/75 mb-1">Cor da faixa (Amarelo ou Verde)</label>
+                <select id="cfgFaixaCor" class="campo-preto w-full rounded-xl px-3 py-2">
+                  <option value="amarelo">Amarelo (igual Oferta do Dia)</option>
+                  <option value="verde">Verde (destaque chamar atenção)</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-amber-200/75 mb-1">Nomes / palavras com emojis (repete em seguida sem espaço)</label>
+              <input id="cfgFaixaTexto" type="text" placeholder="Ex: 🥔 BIG N • 🔥 BIG JOVEM • 🧀 BIG FOME • 😋 BIG GG" class="campo-preto w-full rounded-xl px-3 py-2" />
+            </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -498,16 +629,26 @@
               <input id="cfgPix" type="text" class="campo-preto w-full rounded-xl px-3 py-2" />
             </div>
             <div>
-              <label class="block text-amber-200/75 mb-1">Taxa de entrega (R$)</label>
-              <input id="cfgTaxa" type="number" step="0.01" class="campo-preto w-full rounded-xl px-3 py-2" />
+              <label class="block text-amber-200/75 mb-1">Taxa de entrega</label>
+              <input id="cfgTaxa" type="text" value="A combinar" readonly class="campo-preto w-full rounded-xl px-3 py-2 opacity-75 cursor-not-allowed" />
             </div>
             <div>
-              <label class="block text-amber-200/75 mb-1">Preço da Batata Big N (R$ — deixe vazio p/ ocultar)</label>
+              <label class="block text-amber-200/75 mb-1">Preço da Oferta do Dia (R$ — deixe vazio p/ ocultar)</label>
               <input id="cfgPrecoBigN" type="number" step="0.01" min="0" placeholder="Ex: 59.99 (vazio = sem preço)" class="campo-preto w-full rounded-xl px-3 py-2" />
             </div>
             <div>
-              <label class="block text-amber-200/75 mb-1">Selo animado da Batata Big N</label>
-              <input id="cfgSeloBigN" type="text" placeholder="Ex: ⚡ MAIS PEDIDA • BIG N" class="campo-preto w-full rounded-xl px-3 py-2" />
+              <label class="block text-amber-200/75 mb-1">Selo animado da Oferta do Dia</label>
+              <input id="cfgSeloBigN" type="text" placeholder="Ex: MAIS PEDIDA • BIG N" class="campo-preto w-full rounded-xl px-3 py-2" />
+            </div>
+            <div>
+              <label class="block text-amber-200/75 mb-1">Imagem da Oferta do Dia (URL ou arquivo)</label>
+              <div class="flex gap-2">
+                <input id="cfgFotoBigNUrl" type="text" placeholder="https://... ou arquivo" class="campo-preto w-full rounded-xl px-3 py-2" />
+                <label class="bg-[#261e1a] hover:bg-[#332823] text-white px-3 py-2 rounded-xl font-semibold border border-orange-500/25 cursor-pointer shrink-0">
+                  Foto
+                  <input id="cfgFotoBigNArquivo" type="file" accept="image/*" onchange="aoEscolherFotoBigN(event)" class="hidden" />
+                </label>
+              </div>
             </div>
             <div>
               <label class="block text-amber-200/75 mb-1">Cor principal</label>
@@ -518,12 +659,12 @@
               <input id="cfgSenha" type="text" class="campo-preto w-full rounded-xl px-3 py-2" />
             </div>
             <div class="sm:col-span-2">
-              <label class="block text-amber-200/75 mb-1">URL do Firebase Realtime Database (opcional — ex: https://seu-projeto.firebaseio.com)</label>
-              <input id="cfgFirebaseUrl" type="text" placeholder="https://seu-projeto-default-rtdb.firebaseio.com" class="campo-preto w-full rounded-xl px-3 py-2" />
+              <label class="block text-amber-200/75 mb-1">URL do Firebase Realtime Database</label>
+              <input id="cfgFirebaseUrl" type="text" placeholder="https://batataria-dois-irmaos-default-rtdb.firebaseio.com" class="campo-preto w-full rounded-xl px-3 py-2" />
             </div>
           </div>
           <div>
-            <label class="block text-amber-200/75 mb-1">Título do destaque (Batata Big N)</label>
+            <label class="block text-amber-200/75 mb-1">Título do destaque (Oferta do dia)</label>
             <input id="cfgBannerTitulo" type="text" class="campo-preto w-full rounded-xl px-3 py-2" />
           </div>
           <div>
@@ -540,11 +681,75 @@
     </div>
   </div>
 
+  <!-- Firebase SDK (App, Analytics e Realtime Database) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
   <script>
-    const STORAGE_KEY = "batataria_dois_irmaos_v11";
+    const firebaseConfig = {
+      apiKey: "AIzaSyBLWaQWIL9K6YSZJUPJZCH9J8Nf5u6XHqA",
+      authDomain: "batataria-dois-irmaos.firebaseapp.com",
+      databaseURL: "https://batataria-dois-irmaos-default-rtdb.firebaseio.com",
+      projectId: "batataria-dois-irmaos",
+      storageBucket: "batataria-dois-irmaos.firebasestorage.app",
+      messagingSenderId: "881976752820",
+      appId: "1:881976752820:web:5734879626fe7cd1b7f5e1",
+      measurementId: "G-NJ5D8PDESH"
+    };
+
+    let app = null;
+    let analytics = null;
+    let rtdb = null;
+    let rtdbRefAtual = null;
+
+    function inicializarFirebase(databaseUrlCustomizada) {
+      const configAtiva = {
+        ...firebaseConfig,
+        databaseURL: (databaseUrlCustomizada || firebaseConfig.databaseURL || "").trim().replace(/\/+$/, "")
+      };
+      try {
+        if (typeof firebase !== "undefined" && firebase.apps) {
+          app = firebase.apps.length ? firebase.app() : firebase.initializeApp(configAtiva);
+          if (!analytics && typeof firebase.analytics === "function") {
+            analytics = firebase.analytics(app);
+          }
+          if (typeof firebase.database === "function" && configAtiva.databaseURL) {
+            rtdb = configAtiva.databaseURL !== firebaseConfig.databaseURL
+              ? firebase.database(configAtiva.databaseURL)
+              : firebase.database(app);
+          }
+        }
+      } catch {
+        rtdb = null;
+      }
+    }
+
+    inicializarFirebase(firebaseConfig.databaseURL);
+
+    const STORAGE_KEY = "batataria_dois_irmaos_dados";
+    const CONTADOR_PEDIDOS_KEY = "batataria_dois_irmaos_contador_pedidos";
     const NUMERO_WHATSAPP_PADRAO = "5587991927187";
-    // Opcional: cole aqui a URL do seu Firebase Realtime Database (ex: "https://seu-projeto-default-rtdb.firebaseio.com")
-    const FIREBASE_DB_URL_PADRAO = "";
+    const FIREBASE_DB_URL_PADRAO = firebaseConfig.databaseURL || "https://batataria-dois-irmaos-default-rtdb.firebaseio.com";
+
+    function escaparHtml(texto) {
+      return String(texto ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function parsePrecoNumero(valorBruto) {
+      if (valorBruto === null || valorBruto === undefined) return NaN;
+      const limpo = String(valorBruto)
+        .replace(/R\$/gi, "")
+        .replace(/\s+/g, "")
+        .replace(",", ".");
+      if (limpo === "") return NaN;
+      return Number(limpo);
+    }
 
     function criarPalitoBatataFritaSvgDataUri() {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="52" viewBox="0 0 18 52">
@@ -599,8 +804,8 @@
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
         <defs>
           <radialGradient id="brilho" cx="50%" cy="45%" r="55%">
-            <stop offset="0%" stop-color="#fde047" stop-opacity="0.38"/>
-            <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+            <stop offset="0%" stop-color="#fde047" stop-opacity="0.32"/>
+            <stop offset="100%" stop-color="#140f0c" stop-opacity="1"/>
           </radialGradient>
           <linearGradient id="pote" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0%" stop-color="#f8fafc" stop-opacity="0.36"/>
@@ -608,7 +813,8 @@
             <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.34"/>
           </linearGradient>
         </defs>
-        <circle cx="120" cy="125" r="96" fill="url(#brilho)"/>
+        <rect width="240" height="240" fill="#140f0c"/>
+        <circle cx="120" cy="125" r="105" fill="url(#brilho)"/>
         <ellipse cx="120" cy="72" rx="74" ry="26" fill="#fbbf24"/>
         <path d="M46 72 L66 192 Q120 214 174 192 L194 72 Z" fill="url(#pote)" stroke="#fde68a" stroke-opacity="0.55" stroke-width="2"/>
         <path d="M52 96 Q120 124 188 96 L182 142 Q120 166 58 142 Z" fill="#f59e0b" fill-opacity="0.82"/>
@@ -640,10 +846,17 @@
         <rect width="400" height="260" fill="url(#g)"/>
         <circle cx="335" cy="48" r="76" fill="#facc15" fill-opacity="0.11"/>
         <circle cx="65" cy="220" r="64" fill="#f97316" fill-opacity="0.14"/>
-        <text x="24" y="118" fill="#ffffff" font-family="system-ui, sans-serif" font-size="25" font-weight="800">${titulo}</text>
-        <text x="24" y="152" fill="#fde047" font-family="system-ui, sans-serif" font-size="14" font-weight="600">${subtitulo}</text>
+        <text x="24" y="118" fill="#ffffff" font-family="system-ui, sans-serif" font-size="25" font-weight="800">${escaparHtml(titulo)}</text>
+        <text x="24" y="152" fill="#fde047" font-family="system-ui, sans-serif" font-size="14" font-weight="600">${escaparHtml(subtitulo)}</text>
       </svg>`;
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function criarOpcoesBebidaSemValor(tipoBebida) {
+      const tipoLimpo = tipoBebida === "Litro" ? "Litro" : "Lata";
+      return [
+        { nome: tipoLimpo, extra: 0 }
+      ];
     }
 
     const estadoPadrao = {
@@ -653,12 +866,15 @@
         lojaAberta: true,
         whatsapp: NUMERO_WHATSAPP_PADRAO,
         chavePix: "87991927187",
-        taxaEntrega: 5.0,
+        taxaEntrega: "A combinar",
         corPrimaria: "#f97316",
         senhaAdmin: "071420",
         bannerTitulo: "Batata Big N",
         bannerDescricao: "Calabresa, cheddar cremoso, queijo ralado e batata crocante no pote caprichado.",
-        seloBigN: "⚡ MAIS PEDIDA • BIG N",
+        seloBigN: "MAIS PEDIDA • BIG N",
+        faixaAtiva: true,
+        faixaCor: "amarelo",
+        faixaTexto: "BIG N • BIG JOVEM • BIG FOME • BIG GG",
         precoBigN: 59.99,
         fotoBigN: FOTO_BIG_N_PADRAO,
         firebaseUrl: FIREBASE_DB_URL_PADRAO
@@ -723,31 +939,24 @@
           id: 5,
           nome: "Refrigerante Lata 350ml",
           categoria: "Bebidas",
+          tipoBebida: "Lata",
           preco: 6.0,
           descricao: "Refrigerante bem gelado para acompanhar o pedido.",
-          foto: criarFotoIlustrativa("Refrigerante Lata", "Bebidas • 350ml", "#7c2d12"),
+          foto: criarFotoIlustrativa("Refrigerante Lata", "Bebidas • Lata", "#7c2d12"),
           ativo: true,
-          opcoes: [
-            { nome: "Coca-Cola", extra: 0 },
-            { nome: "Coca-Cola Zero", extra: 0 },
-            { nome: "Guaraná Antarctica", extra: 0 },
-            { nome: "Fanta Laranja", extra: 0 }
-          ],
+          opcoes: criarOpcoesBebidaSemValor("Lata"),
           adicionais: []
         },
         {
           id: 6,
           nome: "Refrigerante 1 Litro",
           categoria: "Bebidas",
+          tipoBebida: "Litro",
           preco: 10.0,
           descricao: "Garrafa de 1 litro bem gelada.",
-          foto: criarFotoIlustrativa("Refrigerante 1L", "Bebidas • 1 Litro", "#92400e"),
+          foto: criarFotoIlustrativa("Refrigerante 1L", "Bebidas • Litro", "#92400e"),
           ativo: true,
-          opcoes: [
-            { nome: "Coca-Cola 1L", extra: 2.0 },
-            { nome: "Guaraná 1L", extra: 0 },
-            { nome: "Fanta Laranja 1L", extra: 0 }
-          ],
+          opcoes: criarOpcoesBebidaSemValor("Litro"),
           adicionais: []
         }
       ],
@@ -761,18 +970,54 @@
       return cat === "Bebidas" ? "Bebidas" : "Batatas";
     }
 
+    function normalizarProduto(p) {
+      const categoria = normalizarCategoria(p.categoria);
+      if (categoria === "Bebidas") {
+        const tipoInferido =
+          p.tipoBebida === "Litro" || p.tipoBebida === "Lata"
+            ? p.tipoBebida
+            : /1\s*l|litro/i.test(String(p.nome || ""))
+              ? "Litro"
+              : "Lata";
+        return {
+          ...p,
+          categoria: "Bebidas",
+          tipoBebida: tipoInferido,
+          opcoes: criarOpcoesBebidaSemValor(tipoInferido),
+          adicionais: []
+        };
+      }
+      return {
+        ...p,
+        categoria: "Batatas",
+        opcoes: Array.isArray(p.opcoes) ? p.opcoes : [],
+        adicionais: Array.isArray(p.adicionais) ? p.adicionais : []
+      };
+    }
+
+    function normalizarListaProdutos(lista) {
+      if (!lista) return [];
+      if (Array.isArray(lista)) {
+        return lista.filter(Boolean).map(normalizarProduto);
+      }
+      if (typeof lista === "object") {
+        return Object.values(lista).filter(Boolean).map(normalizarProduto);
+      }
+      return [];
+    }
+
     function normalizarEstado(dados) {
       const base = structuredClone(estadoPadrao);
       const parsed = dados && typeof dados === "object" ? dados : {};
-      const produtosNormalizados = Array.isArray(parsed.produtos)
-        ? parsed.produtos.map((p) => ({ ...p, categoria: normalizarCategoria(p.categoria) }))
+      const produtosNormalizados = Array.isArray(parsed.produtos) || (parsed.produtos && typeof parsed.produtos === "object")
+        ? normalizarListaProdutos(parsed.produtos)
         : base.produtos;
 
       return {
         ...base,
         ...parsed,
         produtos: produtosNormalizados,
-        config: { ...base.config, ...(parsed.config || {}) }
+        config: { ...base.config, ...(parsed.config || {}), taxaEntrega: "A combinar" }
       };
     }
 
@@ -786,6 +1031,23 @@
       }
     }
 
+    function obterProximoNumeroPedido() {
+      let atual = 0;
+      try {
+        const salvo = Number(localStorage.getItem(CONTADOR_PEDIDOS_KEY) || "0");
+        if (Number.isFinite(salvo) && salvo >= 0) atual = salvo;
+      } catch {
+        atual = 0;
+      }
+      const proximo = atual + 1;
+      try {
+        localStorage.setItem(CONTADOR_PEDIDOS_KEY, String(proximo));
+      } catch {
+        // Ignora erro de cota
+      }
+      return String(proximo).padStart(3, "0");
+    }
+
     let state = carregarEstado();
     let carrinho = [];
     let categoriaAtiva = "Batatas";
@@ -795,59 +1057,169 @@
     let fotoNovoProdutoTemp = "";
     let produtoEditandoId = null;
     let fotoEdicaoProdutoTemp = "";
+    let ultimoTimestampRecebido = 0;
 
     function obterUrlFirebase() {
       const url = (state.config && state.config.firebaseUrl) || FIREBASE_DB_URL_PADRAO || "";
       return url.trim().replace(/\/+$/, "");
     }
 
+    function atualizarBadgeNuvem(textoStatus, corClasse) {
+      const el = document.getElementById("statusSyncBadge");
+      if (!el) return;
+      el.classList.remove("hidden");
+      el.textContent = textoStatus;
+      el.className = `text-[11px] px-2.5 py-1 rounded-full border font-semibold ${corClasse}`;
+    }
+
+    function aplicarDadosDaNuvem(nuvem) {
+      if (!nuvem || typeof nuvem !== "object") return;
+      const ts = Number(nuvem.atualizadoEm || 0);
+      if (ts && ts < ultimoTimestampRecebido) return;
+      if (ts) ultimoTimestampRecebido = ts;
+
+      const baseUrl = obterUrlFirebase();
+      state.config = {
+        ...state.config,
+        ...(nuvem.config || {}),
+        taxaEntrega: "A combinar",
+        firebaseUrl: baseUrl || FIREBASE_DB_URL_PADRAO
+      };
+      if (nuvem.produtos) {
+        state.produtos = normalizarListaProdutos(nuvem.produtos);
+      }
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        // Ignora erro de cota do navegador
+      }
+      aplicarTema();
+      renderizarCatalogo();
+      if (!document.getElementById("adminConteudoBox").classList.contains("hidden")) {
+        renderizarAdminProdutos();
+      }
+      atualizarBadgeNuvem("Nuvem sincronizada", "bg-emerald-500/15 text-emerald-300 border-emerald-500/35");
+    }
+
     async function sincronizarParaNuvem() {
       const baseUrl = obterUrlFirebase();
       if (!baseUrl) return;
-      try {
-        const payload = {
-          config: state.config,
-          produtos: state.produtos,
-          atualizadoEm: Date.now()
-        };
-        await fetch(`${baseUrl}/vitrine.json`, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-      } catch {
-        // Falha de rede não bloqueia o uso local
+      const agora = Date.now();
+      ultimoTimestampRecebido = agora;
+
+      const payload = {
+        config: { ...state.config, taxaEntrega: "A combinar" },
+        produtos: state.produtos,
+        atualizadoEm: agora
+      };
+
+      inicializarFirebase(baseUrl);
+      let enviouComSucesso = false;
+
+      if (rtdb) {
+        try {
+          await rtdb.ref("vitrine").set(payload);
+          enviouComSucesso = true;
+        } catch {
+          enviouComSucesso = false;
+        }
+      }
+
+      if (!enviouComSucesso) {
+        try {
+          const resp = await fetch(`${baseUrl}/vitrine.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (resp.ok) enviouComSucesso = true;
+        } catch {
+          enviouComSucesso = false;
+        }
+      }
+
+      if (enviouComSucesso) {
+        atualizarBadgeNuvem("Salvo na nuvem", "bg-emerald-500/15 text-emerald-300 border-emerald-500/35");
+      } else {
+        atualizarBadgeNuvem("Erro de nuvem (verifique regras)", "bg-rose-500/15 text-rose-300 border-rose-500/35");
       }
     }
 
-    async function carregarDaNuvemSeDisponivel() {
+    function iniciarEscutaTempoRealNuvem() {
       const baseUrl = obterUrlFirebase();
-      document.getElementById("statusSyncBadge").classList.toggle("hidden", !baseUrl);
+      if (!baseUrl) {
+        document.getElementById("statusSyncBadge").classList.add("hidden");
+        return;
+      }
+      atualizarBadgeNuvem("Conectando nuvem...", "bg-amber-400/15 text-amber-300 border-amber-400/30");
+      inicializarFirebase(baseUrl);
+
+      if (rtdb) {
+        try {
+          if (rtdbRefAtual) {
+            rtdbRefAtual.off();
+          }
+          rtdbRefAtual = rtdb.ref("vitrine");
+          rtdbRefAtual.on(
+            "value",
+            (snap) => {
+              const dados = snap.val();
+              if (dados) {
+                aplicarDadosDaNuvem(dados);
+              } else {
+                atualizarBadgeNuvem("Nuvem ativa", "bg-amber-400/15 text-amber-300 border-amber-400/30");
+              }
+            },
+            () => {
+              carregarDaNuvemViaRest();
+            }
+          );
+          return;
+        } catch {
+          // Fallback para REST
+        }
+      }
+
+      carregarDaNuvemViaRest();
+    }
+
+    async function carregarDaNuvemViaRest() {
+      const baseUrl = obterUrlFirebase();
       if (!baseUrl) return;
       try {
         const resp = await fetch(`${baseUrl}/vitrine.json`, { cache: "no-store" });
-        if (!resp.ok) return;
-        const nuvem = await resp.json();
-        if (!nuvem || typeof nuvem !== "object") return;
-
-        state.config = {
-          ...state.config,
-          ...(nuvem.config || {}),
-          firebaseUrl: baseUrl
-        };
-        if (Array.isArray(nuvem.produtos)) {
-          state.produtos = nuvem.produtos.map((p) => ({ ...p, categoria: normalizarCategoria(p.categoria) }));
+        if (!resp.ok) {
+          atualizarBadgeNuvem("Nuvem sem acesso", "bg-rose-500/15 text-rose-300 border-rose-500/35");
+          return;
         }
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        aplicarTema();
-        renderizarCatalogo();
+        const nuvem = await resp.json();
+        if (nuvem && typeof nuvem === "object") {
+          aplicarDadosDaNuvem(nuvem);
+        } else {
+          atualizarBadgeNuvem("Nuvem ativa", "bg-amber-400/15 text-amber-300 border-amber-400/30");
+        }
       } catch {
-        // Mantém estado local caso offline
+        atualizarBadgeNuvem("Modo local", "bg-amber-400/15 text-amber-300 border-amber-400/30");
       }
     }
 
     function salvarEstado(sincronizarNuvem = true) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        try {
+          const leve = {
+            ...state,
+            produtos: state.produtos.map((p) => ({
+              ...p,
+              foto: p.foto && p.foto.startsWith("data:") ? "" : p.foto
+            }))
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(leve));
+        } catch {
+          // Ignora erro de cota do navegador
+        }
+      }
       if (sincronizarNuvem) {
         sincronizarParaNuvem();
       }
@@ -866,15 +1238,73 @@
     function obterPrecoBigNAtual() {
       const raw = state.config ? state.config.precoBigN : 59.99;
       if (raw === null || raw === undefined || String(raw).trim() === "") return null;
-      const num = Number(raw);
+      const num = parsePrecoNumero(raw);
       return Number.isFinite(num) && num > 0 ? num : null;
     }
 
-    function pedirBigNDireto() {
-      const prodBigN = state.produtos.find((p) => p.id === 101 || /^BIG\s*N$/i.test(p.nome));
-      if (prodBigN) {
-        abrirModalProduto(prodBigN.id);
+    function encontrarProdutoDestaqueOfertaDia() {
+      const tituloLimpo = String(state.config?.bannerTitulo || "")
+        .trim()
+        .toLowerCase();
+
+      const porId = state.produtos.find((p) => Number(p.id) === 101);
+      if (porId) return porId;
+
+      if (tituloLimpo) {
+        const porTitulo = state.produtos.find((p) => String(p.nome || "").trim().toLowerCase() === tituloLimpo);
+        if (porTitulo) return porTitulo;
       }
+
+      const porBigN = state.produtos.find((p) => /^BIG\s*N$/i.test(String(p.nome || "").trim()));
+      if (porBigN) return porBigN;
+
+      const precoDestaque = obterPrecoBigNAtual();
+      const nomeDestaque = tituloLimpo
+        ? String(state.config.bannerTitulo || "BIG N").trim()
+        : "BIG N";
+
+      return {
+        id: 101,
+        nome: nomeDestaque || "BIG N",
+        categoria: "Batatas",
+        preco: precoDestaque ?? 59.99,
+        descricao: state.config?.bannerDescricao || "Porção especial da oferta do dia.",
+        foto: state.config?.fotoBigN || FOTO_BIG_N_PADRAO,
+        ativo: true,
+        opcoes: [],
+        adicionais: []
+      };
+    }
+
+    function pedirBigNDireto() {
+      const alvo = encontrarProdutoDestaqueOfertaDia();
+      if (!alvo) return;
+      const existeNaLista = state.produtos.some((p) => Number(p.id) === Number(alvo.id));
+      if (!existeNaLista) {
+        state.produtos.unshift(normalizarProduto(alvo));
+      }
+      abrirModalProduto(Number(alvo.id));
+    }
+
+    function formatarTituloLimpo(tituloBruto) {
+      return String(tituloBruto || "Batata Big N").trim() || "Batata Big N";
+    }
+
+    function aplicarFaixaPalavrasTopo() {
+      const box = document.getElementById("faixaPalavrasBox");
+      const pista = document.getElementById("faixaPalavrasTexto");
+      if (!box || !pista) return;
+
+      const ativa = state.config.faixaAtiva !== false;
+      box.classList.toggle("hidden", !ativa);
+      if (!ativa) return;
+
+      const textoLimpo = String(state.config.faixaTexto || "").trim() || "BIG N • BIG JOVEM • BIG FOME • BIG GG";
+      pista.innerHTML = `<span class="faixa-palavras-bloco">${escaparHtml(textoLimpo)}</span><span class="faixa-palavras-bloco" aria-hidden="true">${escaparHtml(textoLimpo)}</span>`;
+
+      const corEscolhida = state.config.faixaCor === "verde" ? "verde" : "amarelo";
+      pista.classList.remove("cor-amarelo", "cor-verde");
+      pista.classList.add(corEscolhida === "verde" ? "cor-verde" : "cor-amarelo");
     }
 
     function aplicarTema() {
@@ -882,7 +1312,6 @@
       document.getElementById("nomeLojaHeader").textContent = state.config.nomeLoja;
       document.title = `${state.config.nomeLoja} — Delivery`;
       document.getElementById("logoFallback").textContent = (state.config.nomeLoja || "BD").slice(0, 2).toUpperCase();
-      document.getElementById("statusSyncBadge").classList.toggle("hidden", !obterUrlFirebase());
 
       const logoImg = document.getElementById("logoImg");
       if (state.config.logoUrl) {
@@ -893,6 +1322,8 @@
         logoImg.classList.add("hidden");
         document.getElementById("logoFallback").classList.remove("hidden");
       }
+
+      aplicarFaixaPalavrasTopo();
 
       const aberta = state.config.lojaAberta !== false;
       const badge = document.getElementById("statusLojaBadge");
@@ -928,9 +1359,9 @@
         }
       }
 
-      document.getElementById("bannerTitulo").textContent = state.config.bannerTitulo || "Batata Big N";
+      document.getElementById("bannerTitulo").textContent = formatarTituloLimpo(state.config.bannerTitulo);
       document.getElementById("bannerDescricao").textContent = state.config.bannerDescricao || "";
-      document.getElementById("seloAnimadoBigN").textContent = state.config.seloBigN || "⚡ MAIS PEDIDA • BIG N";
+      document.getElementById("seloAnimadoBigN").textContent = state.config.seloBigN || "MAIS PEDIDA • BIG N";
 
       const precoBigN = obterPrecoBigNAtual();
       const precoEl = document.getElementById("precoDestaqueBigN");
@@ -945,7 +1376,7 @@
       fotoBigN.src = state.config.fotoBigN || FOTO_BIG_N_PADRAO;
 
       document.getElementById("chavePixExibida").textContent = state.config.chavePix;
-      document.getElementById("resTaxa").textContent = formatarMoeda(state.config.taxaEntrega);
+      document.getElementById("resTaxa").textContent = "A combinar";
     }
 
     function renderizarCatalogo() {
@@ -961,14 +1392,14 @@
             ativa
               ? "bg-gradient-to-r from-orange-600 to-amber-500 text-white shadow-md shadow-orange-950/60 border border-amber-300/30"
               : "bg-[#171310] hover:bg-[#231c18] text-amber-100 border border-orange-500/20"
-          }">${cat}</button>`;
+          }">${escaparHtml(cat)}</button>`;
         })
         .join("");
 
       const filtrados = ativos.filter((p) => {
         const catProd = normalizarCategoria(p.categoria);
         const matchCat = !termo ? catProd === categoriaAtiva : true;
-        const matchBusca = !termo || p.nome.toLowerCase().includes(termo) || p.descricao.toLowerCase().includes(termo);
+        const matchBusca = !termo || String(p.nome || "").toLowerCase().includes(termo) || String(p.descricao || "").toLowerCase().includes(termo);
         return matchCat && matchBusca;
       });
 
@@ -977,24 +1408,26 @@
         .map((p) => {
           const catLabel = normalizarCategoria(p.categoria);
           const destaqueBig = /^BIG\s/i.test(p.nome);
-          const isBigN = p.id === 101 || /^BIG\s*N$/i.test(p.nome);
+          const isBigN = Number(p.id) === 101 || /^BIG\s*N$/i.test(p.nome);
           const precoExibido = isBigN ? obterPrecoBigNAtual() : Number(p.preco || 0);
+          const tagBebida = catLabel === "Bebidas" && p.tipoBebida ? ` • ${p.tipoBebida}` : "";
+          const fotoUrl = p.foto || criarFotoIlustrativa(p.nome, catLabel, "#9a3412");
           return `
           <div class="card-produto rounded-2xl overflow-hidden flex flex-col justify-between">
             <div>
               <div class="relative">
-                <img src="${p.foto || criarFotoIlustrativa(p.nome, catLabel, "#9a3412")}" alt="${p.nome}" class="w-full h-36 object-cover bg-[#0c0a09]" />
+                <img src="${fotoUrl}" alt="${escaparHtml(p.nome)}" class="w-full h-36 object-cover bg-[#0c0a09]" />
                 ${destaqueBig ? `<span class="absolute top-2.5 right-2.5 text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-400 text-[#170f0a] shadow">Porção BIG</span>` : ""}
               </div>
               <div class="p-4">
-                <span class="text-[11px] uppercase tracking-wider text-amber-300/85 font-bold">${catLabel}</span>
-                <h3 class="font-extrabold text-base text-white mt-0.5">${p.nome}</h3>
-                <p class="text-xs text-amber-100/70 mt-1 leading-relaxed">${p.descricao}</p>
+                <span class="text-[11px] uppercase tracking-wider text-amber-300/85 font-bold">${escaparHtml(catLabel + tagBebida)}</span>
+                <h3 class="font-extrabold text-base text-white mt-0.5">${escaparHtml(p.nome)}</h3>
+                <p class="text-xs text-amber-100/70 mt-1 leading-relaxed">${escaparHtml(p.descricao)}</p>
               </div>
             </div>
             <div class="px-4 pb-4 flex items-center justify-between pt-2.5 border-t border-orange-500/15">
               <span class="font-black text-base text-emerald-400">${precoExibido !== null && precoExibido > 0 ? formatarMoeda(precoExibido) : "Sob consulta"}</span>
-              <button type="button" onclick="abrirModalProduto(${p.id})" class="bg-gradient-to-r from-orange-600 to-amber-500 hover:brightness-110 text-white text-xs font-extrabold px-3.5 py-2 rounded-xl shadow transition">
+              <button type="button" onclick="abrirModalProduto(${Number(p.id)})" class="bg-gradient-to-r from-orange-600 to-amber-500 hover:brightness-110 text-white text-xs font-extrabold px-3.5 py-2 rounded-xl shadow transition">
                 + Escolher
               </button>
             </div>
@@ -1009,7 +1442,7 @@
     }
 
     function abrirModalProduto(id) {
-      produtoEmModal = state.produtos.find((p) => p.id === id);
+      produtoEmModal = state.produtos.find((p) => Number(p.id) === Number(id));
       if (!produtoEmModal) return;
       qtdModal = 1;
       const catLabel = normalizarCategoria(produtoEmModal.categoria);
@@ -1019,22 +1452,26 @@
       document.getElementById("mpObs").value = "";
       document.getElementById("mpQtd").textContent = "1";
 
-      const opcoes = produtoEmModal.opcoes || [];
+      const opcoes = catLabel === "Bebidas"
+        ? criarOpcoesBebidaSemValor(produtoEmModal.tipoBebida || "Lata")
+        : (produtoEmModal.opcoes || []);
+
+      document.getElementById("mpTituloOpcoes").textContent = catLabel === "Bebidas" ? "Tipo da bebida" : "Opções";
       document.getElementById("mpOpcoes").classList.toggle("hidden", opcoes.length === 0);
       document.getElementById("mpListaOpcoes").innerHTML = opcoes
         .map(
           (op, idx) => `
           <label class="flex items-center justify-between bg-[#1b1512] border border-orange-500/20 rounded-xl px-3 py-2 text-xs cursor-pointer">
-            <span class="flex items-center gap-2 text-amber-50">
+            <span class="flex items-center gap-2 text-amber-50 font-semibold">
               <input type="radio" name="mpOpcao" value="${idx}" ${idx === 0 ? "checked" : ""} onchange="calcularPrecoModal()" />
-              <span>${op.nome}</span>
+              <span>${escaparHtml(op.nome)}</span>
             </span>
-            <span class="text-amber-200/80">${op.extra > 0 ? `+ ${formatarMoeda(op.extra)}` : "Incluso"}</span>
+            ${catLabel === "Bebidas" ? "" : `<span class="text-amber-200/80">${op.extra > 0 ? `+ ${formatarMoeda(op.extra)}` : ""}</span>`}
           </label>`
         )
         .join("");
 
-      const adicionais = produtoEmModal.adicionais || [];
+      const adicionais = catLabel === "Bebidas" ? [] : (produtoEmModal.adicionais || []);
       document.getElementById("mpAdicionaisBox").classList.toggle("hidden", adicionais.length === 0);
       document.getElementById("mpListaAdicionais").innerHTML = adicionais
         .map(
@@ -1042,7 +1479,7 @@
           <label class="flex items-center justify-between bg-[#1b1512] border border-orange-500/20 rounded-xl px-3 py-2 text-xs cursor-pointer">
             <span class="flex items-center gap-2 text-amber-50">
               <input type="checkbox" class="mp-add" value="${idx}" onchange="calcularPrecoModal()" />
-              <span>${ad.nome}</span>
+              <span>${escaparHtml(ad.nome)}</span>
             </span>
             <span class="text-emerald-400">+ ${formatarMoeda(ad.preco)}</span>
           </label>`
@@ -1070,7 +1507,7 @@
 
     function obterPrecoBaseProduto(prod) {
       if (!prod) return 0;
-      if (prod.id === 101 || /^BIG\s*N$/i.test(prod.nome)) {
+      if (Number(prod.id) === 101 || /^BIG\s*N$/i.test(prod.nome)) {
         const pBigN = obterPrecoBigNAtual();
         return pBigN !== null ? pBigN : 0;
       }
@@ -1079,11 +1516,14 @@
 
     function calcularPrecoModal() {
       if (!produtoEmModal) return 0;
-      const opcoes = produtoEmModal.opcoes || [];
+      const catLabel = normalizarCategoria(produtoEmModal.categoria);
+      const opcoes = catLabel === "Bebidas"
+        ? criarOpcoesBebidaSemValor(produtoEmModal.tipoBebida || "Lata")
+        : (produtoEmModal.opcoes || []);
       const checkedOp = document.querySelector('input[name="mpOpcao"]:checked');
       const extraOp = checkedOp && opcoes[Number(checkedOp.value)] ? Number(opcoes[Number(checkedOp.value)].extra || 0) : 0;
 
-      const adicionais = produtoEmModal.adicionais || [];
+      const adicionais = catLabel === "Bebidas" ? [] : (produtoEmModal.adicionais || []);
       let extraAdd = 0;
       document.querySelectorAll(".mp-add:checked").forEach((el) => {
         const ad = adicionais[Number(el.value)];
@@ -1098,12 +1538,15 @@
 
     function confirmarAdicionarItem() {
       if (!produtoEmModal) return;
-      const opcoes = produtoEmModal.opcoes || [];
+      const catLabel = normalizarCategoria(produtoEmModal.categoria);
+      const opcoes = catLabel === "Bebidas"
+        ? criarOpcoesBebidaSemValor(produtoEmModal.tipoBebida || "Lata")
+        : (produtoEmModal.opcoes || []);
       const checkedOp = document.querySelector('input[name="mpOpcao"]:checked');
       const opcaoSelecionada = checkedOp && opcoes[Number(checkedOp.value)] ? opcoes[Number(checkedOp.value)].nome : "";
       const extraOp = checkedOp && opcoes[Number(checkedOp.value)] ? Number(opcoes[Number(checkedOp.value)].extra || 0) : 0;
 
-      const adicionais = produtoEmModal.adicionais || [];
+      const adicionais = catLabel === "Bebidas" ? [] : (produtoEmModal.adicionais || []);
       const addsSelecionados = [];
       let extraAdd = 0;
       document.querySelectorAll(".mp-add:checked").forEach((el) => {
@@ -1141,6 +1584,13 @@
       document.getElementById("barraCarrinho").classList.toggle("hidden", qtd === 0);
     }
 
+    function selecionarCidadeCliente(cidade) {
+      const cidadeValida = cidade === "Juazeiro" ? "Juazeiro" : "Petrolina";
+      document.getElementById("cliCidade").value = cidadeValida;
+      document.getElementById("btnCidadePetrolina").classList.toggle("ativo", cidadeValida === "Petrolina");
+      document.getElementById("btnCidadeJuazeiro").classList.toggle("ativo", cidadeValida === "Juazeiro");
+    }
+
     function abrirCarrinho() {
       if (carrinho.length === 0) return;
       renderizarItensCheckout();
@@ -1163,9 +1613,9 @@
           (item, idx) => `
           <div class="bg-[#1b1512] border border-orange-500/20 rounded-xl p-3 flex items-start justify-between gap-2 text-xs">
             <div>
-              <p class="font-bold text-white">${item.quantidade}x ${item.nome} ${item.opcao ? `(${item.opcao})` : ""}</p>
-              ${item.adicionais.length ? `<p class="text-amber-200/70">+ ${item.adicionais.join(", ")}</p>` : ""}
-              ${item.observacao ? `<p class="text-amber-300">Obs: ${item.observacao}</p>` : ""}
+              <p class="font-bold text-white">${item.quantidade}x ${escaparHtml(item.nome)} ${item.opcao ? `(${escaparHtml(item.opcao)})` : ""}</p>
+              ${item.adicionais.length ? `<p class="text-amber-200/70">+ ${escaparHtml(item.adicionais.join(", "))}</p>` : ""}
+              ${item.observacao ? `<p class="text-amber-300">Obs: ${escaparHtml(item.observacao)}</p>` : ""}
               <p class="text-emerald-400 font-bold mt-1">${formatarMoeda(item.subtotal)}</p>
             </div>
             <button type="button" onclick="removerItemCarrinho(${idx})" class="text-rose-400 hover:text-rose-300 font-bold px-2">Remover</button>
@@ -1174,10 +1624,9 @@
         .join("");
 
       const sub = carrinho.reduce((acc, i) => acc + i.subtotal, 0);
-      const taxa = Number(state.config.taxaEntrega || 0);
       document.getElementById("resSubtotal").textContent = formatarMoeda(sub);
-      document.getElementById("resTaxa").textContent = formatarMoeda(taxa);
-      document.getElementById("resTotal").textContent = formatarMoeda(sub + taxa);
+      document.getElementById("resTaxa").textContent = "A combinar";
+      document.getElementById("resTotal").textContent = formatarMoeda(sub);
       calcularTrocoPreview();
     }
 
@@ -1233,17 +1682,16 @@
       const precisa = document.getElementById("precisaTroco").checked;
       document.getElementById("campoValorTrocoBox").classList.toggle("hidden", !precisa);
       const sub = carrinho.reduce((acc, i) => acc + i.subtotal, 0);
-      const total = sub + Number(state.config.taxaEntrega || 0);
-      const valorDado = Number(document.getElementById("valorTrocoPara").value || 0);
+      const valorDado = parsePrecoNumero(document.getElementById("valorTrocoPara").value);
       const el = document.getElementById("textoTrocoCalculado");
       if (!precisa) {
         el.textContent = "";
         return;
       }
-      if (valorDado > total) {
-        el.textContent = `Troco a levar: ${formatarMoeda(valorDado - total)}`;
+      if (Number.isFinite(valorDado) && valorDado > sub) {
+        el.textContent = `Troco a levar: ${formatarMoeda(valorDado - sub)}`;
       } else {
-        el.textContent = `Total do pedido: ${formatarMoeda(total)}`;
+        el.textContent = `Total dos itens: ${formatarMoeda(sub)} (+ taxa a combinar)`;
       }
     }
 
@@ -1253,7 +1701,7 @@
           const op = item.opcao ? ` (${item.opcao})` : "";
           const add = item.adicionais && item.adicionais.length ? `\n  Adicionais: ${item.adicionais.join(", ")}` : "";
           const obs = item.observacao ? `\n  Obs: ${item.observacao}` : "";
-          return `- ${item.quantidade}x ${item.nome}${op} (${formatarMoeda(item.subtotal)})${add}${obs}`;
+          return `- ${item.quantidade}x ${item.nome}${op} = ${formatarMoeda(item.subtotal)}${add}${obs}`;
         })
         .join("\n");
     }
@@ -1270,6 +1718,7 @@
 
       const cliente = document.getElementById("cliNome").value.trim();
       const telefone = document.getElementById("cliTelefone").value.trim();
+      const cidade = document.getElementById("cliCidade").value === "Juazeiro" ? "Juazeiro" : "Petrolina";
       const enderecoRua = document.getElementById("cliEndereco").value.trim();
       const numeroCasa = document.getElementById("cliNumero").value.trim();
       const bairro = document.getElementById("cliBairro").value.trim();
@@ -1277,52 +1726,68 @@
       const metodoPag = document.getElementById("pagMetodo").value;
 
       const sub = carrinho.reduce((acc, i) => acc + i.subtotal, 0);
-      const taxa = Number(state.config.taxaEntrega || 0);
-      const totalNum = sub + taxa;
+      const totalNum = sub;
       const totalFormatado = totalNum.toFixed(2);
 
-      let pagamentoDescricao = metodoPag;
-      if (metodoPag === "Dinheiro") {
+      let statusPagamentoLinha = "";
+      let pagamentoDescricao = "";
+      if (metodoPag === "PIX") {
+        if (comprovanteSelecionado) {
+          statusPagamentoLinha = `[PAGAMENTO CONFIRMADO - PIX] Comprovante: ${comprovanteSelecionado.nome}`;
+          pagamentoDescricao = `PIX (Comprovante anexado: ${comprovanteSelecionado.nome})`;
+        } else {
+          statusPagamentoLinha = "[PAGAMENTO PIX] Enviar comprovante na conversa";
+          pagamentoDescricao = "PIX (Enviar comprovante na conversa)";
+        }
+      } else if (metodoPag === "Cartão na entrega") {
+        statusPagamentoLinha = "[PAGAMENTO NA ENTREGA - CARTAO]";
+        pagamentoDescricao = "Cartão na entrega";
+      } else {
         const precisaTroco = document.getElementById("precisaTroco").checked;
-        const trocoPara = Number(document.getElementById("valorTrocoPara").value || 0);
-        pagamentoDescricao = precisaTroco && trocoPara > 0
-          ? `Dinheiro (Troco para R$ ${trocoPara.toFixed(2)})`
-          : "Dinheiro (Sem troco)";
-      } else if (metodoPag === "PIX") {
-        pagamentoDescricao = comprovanteSelecionado
-          ? `PIX (Comprovante selecionado: ${comprovanteSelecionado.nome} — enviar na conversa)`
-          : "PIX (Enviar comprovante na conversa)";
+        const trocoPara = parsePrecoNumero(document.getElementById("valorTrocoPara").value);
+        if (precisaTroco && Number.isFinite(trocoPara) && trocoPara > 0) {
+          statusPagamentoLinha = `[PAGAMENTO NA ENTREGA - DINHEIRO] Troco para R$ ${trocoPara.toFixed(2)}`;
+          pagamentoDescricao = `Dinheiro (Troco para R$ ${trocoPara.toFixed(2)})`;
+        } else {
+          statusPagamentoLinha = "[PAGAMENTO NA ENTREGA - DINHEIRO] Sem troco";
+          pagamentoDescricao = "Dinheiro (Sem troco)";
+        }
       }
 
       const enderecoCompleto = `${enderecoRua}, nº ${numeroCasa} - ${bairro}${referencia ? ` (Ref: ${referencia})` : ""}`;
       const produtosTexto = formatarResumoProdutosTexto(carrinho);
+      const numeroPedido = obterProximoNumeroPedido();
 
-      const texto = `NOVO PEDIDO
-
+      const texto = `PEDIDO NUMERO ${numeroPedido}
+----------------------------
 Cliente: ${cliente}
 Telefone: ${telefone}
-Endereço: ${enderecoCompleto}
-
-Produtos:
+Cidade: ${cidade}
+Endereco: ${enderecoCompleto}
+----------------------------
+ITENS DO PEDIDO:
 ${produtosTexto}
-
+----------------------------
 Pagamento: ${pagamentoDescricao}
-Total: R$ ${totalFormatado}`;
+Status Pagamento: ${statusPagamentoLinha}
+Subtotal itens: R$ ${totalFormatado}
+Taxa de entrega: A combinar`;
 
       const numeroDestino = higienizarWhatsApp(state.config.whatsapp);
       const mensagemCodificada = encodeURIComponent(texto);
       const linkWhatsApp = `https://wa.me/${numeroDestino}?text=${mensagemCodificada}`;
 
-      const pedidoId = Math.floor(1000 + Math.random() * 9000);
       const novoPedido = {
-        id: pedidoId,
+        id: numeroPedido,
         status: "Recebido",
         criadoEm: new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }),
         cliente,
         telefone,
+        cidade,
         endereco: enderecoCompleto,
         produtosTexto,
         pagamento: pagamentoDescricao,
+        statusPagamento: statusPagamentoLinha,
         total: totalNum,
         comprovantePix: comprovanteSelecionado,
         resumoTexto: texto,
@@ -1336,7 +1801,7 @@ Total: R$ ${totalFormatado}`;
       salvarEstado(false);
 
       const caixaConf = document.getElementById("caixaConfirmacao");
-      document.getElementById("confirmacaoId").textContent = `Pedido #${pedidoId}`;
+      document.getElementById("confirmacaoId").textContent = `Pedido #${numeroPedido}`;
       document.getElementById("previewRecibo").textContent = texto;
       const linkEl = document.getElementById("linkWhatsAppDireto");
       linkEl.href = linkWhatsApp;
@@ -1367,7 +1832,6 @@ Total: R$ ${totalFormatado}`;
       alert("Recibo copiado!");
     }
 
-    // PAINEL ADMIN
     function abrirModalAdmin() {
       const modal = document.getElementById("modalAdmin");
       modal.classList.remove("hidden");
@@ -1391,6 +1855,7 @@ Total: R$ ${totalFormatado}`;
       carregarCamposConfig();
       renderizarAdminPedidos();
       renderizarAdminProdutos();
+      aoMudarCategoriaNovoProduto();
       trocarAbaAdmin("pedidos");
     }
 
@@ -1398,6 +1863,16 @@ Total: R$ ${totalFormatado}`;
       document.getElementById("abaAdminPedidos").classList.toggle("hidden", aba !== "pedidos");
       document.getElementById("abaAdminProdutos").classList.toggle("hidden", aba !== "produtos");
       document.getElementById("abaAdminConfig").classList.toggle("hidden", aba !== "config");
+    }
+
+    function aoMudarCategoriaNovoProduto() {
+      const cat = document.getElementById("novoProdCat").value;
+      document.getElementById("novoProdTipoBebidaBox").classList.toggle("hidden", cat !== "Bebidas");
+    }
+
+    function aoMudarCategoriaEdicaoProduto() {
+      const cat = document.getElementById("editProdCat").value;
+      document.getElementById("editProdTipoBebidaBox").classList.toggle("hidden", cat !== "Bebidas");
     }
 
     function renderizarAdminPedidos() {
@@ -1413,12 +1888,12 @@ Total: R$ ${totalFormatado}`;
           (p) => `
           <div class="bg-[#1b1512] border border-orange-500/20 rounded-xl p-3 space-y-2 text-xs">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="font-bold text-white">#${p.id} • ${p.cliente} (${p.criadoEm})</span>
-              <select onchange="alterarStatusPedido(${p.id}, this.value)" class="campo-preto rounded-lg px-2 py-1">
+              <span class="font-bold text-white">#${escaparHtml(p.id)} • ${escaparHtml(p.cliente)} (${p.criadoEm})</span>
+              <select onchange="alterarStatusPedido('${escaparHtml(p.id)}', this.value)" class="campo-preto rounded-lg px-2 py-1">
                 ${statusLista.map((st) => `<option value="${st}" ${p.status === st ? "selected" : ""}>${st}</option>`).join("")}
               </select>
             </div>
-            <pre class="bg-[#0b0908] p-2.5 rounded-lg text-amber-100 whitespace-pre-wrap">${p.resumoTexto}</pre>
+            <pre class="bg-[#0b0908] p-2.5 rounded-lg text-amber-100 whitespace-pre-wrap">${escaparHtml(p.resumoTexto)}</pre>
             <a href="${p.linkWhatsApp}" target="_top" rel="noopener noreferrer" class="inline-block bg-emerald-600 text-white px-3 py-1.5 rounded-lg font-bold">
               Abrir link WhatsApp
             </a>
@@ -1428,7 +1903,7 @@ Total: R$ ${totalFormatado}`;
     }
 
     function alterarStatusPedido(id, novoStatus) {
-      const ped = state.pedidos.find((x) => x.id === id);
+      const ped = state.pedidos.find((x) => String(x.id) === String(id));
       if (!ped) return;
       ped.status = novoStatus;
       salvarEstado(false);
@@ -1439,23 +1914,25 @@ Total: R$ ${totalFormatado}`;
       el.innerHTML = state.produtos
         .map((p) => {
           const catLabel = normalizarCategoria(p.categoria);
-          const isBigN = p.id === 101 || /^BIG\s*N$/i.test(p.nome);
+          const isBigN = Number(p.id) === 101 || /^BIG\s*N$/i.test(p.nome);
           const precoMostrar = isBigN ? obterPrecoBigNAtual() : Number(p.preco || 0);
+          const tipoLabel = catLabel === "Bebidas" && p.tipoBebida ? ` • ${p.tipoBebida}` : "";
+          const fotoUrl = p.foto || criarFotoIlustrativa(p.nome, catLabel, "#9a3412");
           return `
           <div class="bg-[#1b1512] border border-orange-500/20 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex items-center gap-2.5">
-              <img src="${p.foto || criarFotoIlustrativa(p.nome, catLabel, "#9a3412")}" alt="${p.nome}" class="w-11 h-11 rounded-lg object-cover shrink-0" />
+              <img src="${fotoUrl}" alt="${escaparHtml(p.nome)}" class="w-11 h-11 rounded-lg object-cover shrink-0" />
               <div>
-                <p class="font-bold text-white">${p.nome} <span class="text-amber-300/75">(${catLabel})</span></p>
-                <p class="text-xs text-amber-100/70 line-clamp-1">${p.descricao || ""}</p>
+                <p class="font-bold text-white">${escaparHtml(p.nome)} <span class="text-amber-300/75">(${escaparHtml(catLabel + tipoLabel)})</span></p>
+                <p class="text-xs text-amber-100/70 line-clamp-1">${escaparHtml(p.descricao || "")}</p>
                 <p class="text-emerald-400 font-semibold">${precoMostrar !== null && precoMostrar > 0 ? formatarMoeda(precoMostrar) : "Sem preço definido"} • ${p.ativo !== false ? "Ativo" : "Desativado"}</p>
               </div>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <button type="button" onclick="abrirEditorProduto(${p.id})" class="bg-[#261e1a] hover:bg-[#332823] text-white px-2.5 py-1.5 rounded-lg font-semibold border border-orange-500/20">Foto / Descrição</button>
-              <button type="button" onclick="editarPrecoProduto(${p.id})" class="bg-[#261e1a] hover:bg-[#332823] text-white px-2.5 py-1.5 rounded-lg font-semibold border border-orange-500/20">${isBigN ? "Preço / Remover" : "Alterar preço"}</button>
-              <button type="button" onclick="alternarAtivoProduto(${p.id})" class="bg-[#261e1a] hover:bg-[#332823] text-white px-2.5 py-1.5 rounded-lg font-semibold border border-orange-500/20">${p.ativo !== false ? "Desativar" : "Ativar"}</button>
-              <button type="button" onclick="excluirProduto(${p.id})" class="bg-rose-700 hover:bg-rose-600 text-white px-2.5 py-1.5 rounded-lg font-bold">Excluir</button>
+              <button type="button" onclick="abrirEditorProduto(${Number(p.id)})" class="bg-[#261e1a] hover:bg-[#332823] text-white px-2.5 py-1.5 rounded-lg font-semibold border border-orange-500/20">Foto / Descrição</button>
+              <button type="button" onclick="editarPrecoProduto(${Number(p.id)})" class="bg-[#261e1a] hover:bg-[#332823] text-white px-2.5 py-1.5 rounded-lg font-semibold border border-orange-500/20">${isBigN ? "Preço / Remover" : "Alterar preço"}</button>
+              <button type="button" onclick="alternarAtivoProduto(${Number(p.id)})" class="bg-[#261e1a] hover:bg-[#332823] text-white px-2.5 py-1.5 rounded-lg font-semibold border border-orange-500/20">${p.ativo !== false ? "Desativar" : "Ativar"}</button>
+              <button type="button" onclick="excluirProduto(${Number(p.id)})" class="bg-rose-700 hover:bg-rose-600 text-white px-2.5 py-1.5 rounded-lg font-bold">Excluir</button>
             </div>
           </div>`;
         })
@@ -1480,9 +1957,15 @@ Total: R$ ${totalFormatado}`;
       if (!p) return;
       produtoEditandoId = id;
       fotoEdicaoProdutoTemp = "";
+      const catLabel = normalizarCategoria(p.categoria);
       document.getElementById("editProdTitulo").textContent = p.nome;
       document.getElementById("editProdNome").value = p.nome || "";
-      document.getElementById("editProdCat").value = normalizarCategoria(p.categoria);
+      document.getElementById("editProdCat").value = catLabel;
+      const tipoAtual = p.tipoBebida === "Litro" ? "Litro" : "Lata";
+      document.querySelectorAll('input[name="editTipoBebida"]').forEach((el) => {
+        el.checked = el.value === tipoAtual;
+      });
+      aoMudarCategoriaEdicaoProduto();
       document.getElementById("editProdFotoUrl").value = p.foto && !p.foto.startsWith("data:") ? p.foto : "";
       document.getElementById("editProdDesc").value = p.descricao || "";
       document.getElementById("editProdArquivo").value = "";
@@ -1511,20 +1994,31 @@ Total: R$ ${totalFormatado}`;
       const p = state.produtos.find((x) => x.id === produtoEditandoId);
       if (!p) return;
 
+      const novaCat = normalizarCategoria(document.getElementById("editProdCat").value);
       p.nome = document.getElementById("editProdNome").value.trim() || p.nome;
-      p.categoria = normalizarCategoria(document.getElementById("editProdCat").value);
+      p.categoria = novaCat;
       p.descricao = document.getElementById("editProdDesc").value.trim();
-      const fotoCampo = document.getElementById("editProdFotoUrl").value.trim();
 
+      if (novaCat === "Bebidas") {
+        const checkedTipo = document.querySelector('input[name="editTipoBebida"]:checked');
+        const tipoBebida = checkedTipo && checkedTipo.value === "Litro" ? "Litro" : "Lata";
+        p.tipoBebida = tipoBebida;
+        p.opcoes = criarOpcoesBebidaSemValor(tipoBebida);
+        p.adicionais = [];
+      } else {
+        delete p.tipoBebida;
+      }
+
+      const fotoCampo = document.getElementById("editProdFotoUrl").value.trim();
       if (fotoEdicaoProdutoTemp) {
         p.foto = fotoEdicaoProdutoTemp;
       } else if (fotoCampo.startsWith("http") || fotoCampo.startsWith("data:")) {
         p.foto = fotoCampo;
       }
 
-      if (p.id === 101 || /^BIG\s*N$/i.test(p.nome)) {
+      if (Number(p.id) === 101 || /^BIG\s*N$/i.test(p.nome)) {
         state.config.fotoBigN = p.foto;
-        state.config.bannerTitulo = p.nome;
+        state.config.bannerTitulo = formatarTituloLimpo(p.nome);
         if (p.descricao) state.config.bannerDescricao = p.descricao;
       }
 
@@ -1550,49 +2044,72 @@ Total: R$ ${totalFormatado}`;
     function adicionarNovoProduto() {
       const nome = document.getElementById("novoProdNome").value.trim();
       const categoria = normalizarCategoria(document.getElementById("novoProdCat").value);
-      const preco = Number(document.getElementById("novoProdPreco").value);
+      const precoRaw = document.getElementById("novoProdPreco").value;
+      const preco = parsePrecoNumero(precoRaw);
       const fotoInput = document.getElementById("novoProdFoto").value.trim();
       const descricao = document.getElementById("novoProdDesc").value.trim() || (categoria === "Bebidas" ? "Bebida gelada." : "Batata recheada.");
-      if (!nome || !preco) {
-        alert("Preencha nome e preço.");
+
+      if (!nome) {
+        alert("Digite o nome do produto.");
         return;
       }
+      if (!Number.isFinite(preco) || preco <= 0) {
+        alert("Digite um preço válido maior que zero (ex: 15.00 ou 15,00).");
+        return;
+      }
+
       const fotoFinal = fotoNovoProdutoTemp || (fotoInput.startsWith("http") || fotoInput.startsWith("data:") ? fotoInput : criarFotoIlustrativa(nome, categoria, "#9a3412"));
+
+      let tipoBebida = undefined;
+      let opcoes = [];
+      if (categoria === "Bebidas") {
+        const checkedTipo = document.querySelector('input[name="novoTipoBebida"]:checked');
+        tipoBebida = checkedTipo && checkedTipo.value === "Litro" ? "Litro" : "Lata";
+        opcoes = criarOpcoesBebidaSemValor(tipoBebida);
+      }
+
       state.produtos.unshift({
-        id: Date.now(),
+        id: Date.now() + Math.floor(Math.random() * 100),
         nome,
         categoria,
+        ...(tipoBebida ? { tipoBebida } : {}),
         preco,
         descricao,
         foto: fotoFinal,
         ativo: true,
-        opcoes: categoria === "Bebidas" ? [{ nome: "Lata 350ml", extra: 0 }, { nome: "1 Litro", extra: 4.0 }] : [],
-        adicionais: categoria === "Bebidas" ? [] : []
+        opcoes,
+        adicionais: []
       });
+
       fotoNovoProdutoTemp = "";
+      categoriaAtiva = categoria;
       salvarEstado();
+
       document.getElementById("novoProdNome").value = "";
       document.getElementById("novoProdPreco").value = "";
       document.getElementById("novoProdFoto").value = "";
+      document.getElementById("novoProdArquivo").value = "";
       document.getElementById("novoProdDesc").value = "";
+
       renderizarCatalogo();
       renderizarAdminProdutos();
+      alert(`Produto "${nome}" cadastrado com sucesso!`);
     }
 
     function editarPrecoProduto(id) {
       const p = state.produtos.find((x) => x.id === id);
       if (!p) return;
-      const isBigN = p.id === 101 || /^BIG\s*N$/i.test(p.nome);
+      const isBigN = Number(p.id) === 101 || /^BIG\s*N$/i.test(p.nome);
       const valorAtual = isBigN ? (obterPrecoBigNAtual() ?? "") : String(p.preco);
       const novo = prompt(
         isBigN
-          ? "Novo preço da Batata Big N (ex: 59.99) ou deixe vazio / 0 para retirar o preço:"
+          ? "Novo preço da Oferta do Dia (ex: 59.99) ou deixe vazio / 0 para retirar o preço:"
           : "Novo preço (ex: 25.90):",
         String(valorAtual)
       );
       if (novo === null) return;
-      const limpo = String(novo).replace(",", ".").trim();
-      if (isBigN && (limpo === "" || Number(limpo) <= 0)) {
+      const num = parsePrecoNumero(novo);
+      if (isBigN && (!Number.isFinite(num) || num <= 0)) {
         state.config.precoBigN = "";
         p.preco = 0;
         salvarEstado();
@@ -1601,8 +2118,7 @@ Total: R$ ${totalFormatado}`;
         renderizarAdminProdutos();
         return;
       }
-      const num = Number(limpo);
-      if (!num || num <= 0) return;
+      if (!Number.isFinite(num) || num <= 0) return;
       p.preco = num;
       if (isBigN) {
         state.config.precoBigN = num;
@@ -1636,20 +2152,42 @@ Total: R$ ${totalFormatado}`;
       reader.readAsDataURL(file);
     }
 
+    function aoEscolherFotoBigN(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = String(reader.result || "");
+        state.config.fotoBigN = dataUrl;
+        const prodBigN = state.produtos.find((p) => Number(p.id) === 101 || /^BIG\s*N$/i.test(p.nome));
+        if (prodBigN) prodBigN.foto = dataUrl;
+        document.getElementById("cfgFotoBigNUrl").value = file.name;
+        salvarEstado();
+        aplicarTema();
+        renderizarCatalogo();
+        renderizarAdminProdutos();
+      };
+      reader.readAsDataURL(file);
+    }
+
     function carregarCamposConfig() {
+      document.getElementById("cfgFaixaAtiva").value = state.config.faixaAtiva !== false ? "true" : "false";
+      document.getElementById("cfgFaixaCor").value = state.config.faixaCor === "verde" ? "verde" : "amarelo";
+      document.getElementById("cfgFaixaTexto").value = state.config.faixaTexto || "BIG N • BIG JOVEM • BIG FOME • BIG GG";
       document.getElementById("cfgNomeLoja").value = state.config.nomeLoja;
       document.getElementById("cfgLojaAberta").value = state.config.lojaAberta !== false ? "true" : "false";
       document.getElementById("cfgLogoUrl").value = state.config.logoUrl && !state.config.logoUrl.startsWith("data:") ? state.config.logoUrl : "";
       document.getElementById("cfgWhatsapp").value = state.config.whatsapp;
       document.getElementById("cfgPix").value = state.config.chavePix;
-      document.getElementById("cfgTaxa").value = state.config.taxaEntrega;
+      document.getElementById("cfgTaxa").value = "A combinar";
       const pBigN = obterPrecoBigNAtual();
       document.getElementById("cfgPrecoBigN").value = pBigN !== null ? String(pBigN) : "";
-      document.getElementById("cfgSeloBigN").value = state.config.seloBigN || "⚡ MAIS PEDIDA • BIG N";
+      document.getElementById("cfgSeloBigN").value = state.config.seloBigN || "MAIS PEDIDA • BIG N";
+      document.getElementById("cfgFotoBigNUrl").value = state.config.fotoBigN && !state.config.fotoBigN.startsWith("data:") ? state.config.fotoBigN : "";
       document.getElementById("cfgCor").value = state.config.corPrimaria;
       document.getElementById("cfgSenha").value = state.config.senhaAdmin;
-      document.getElementById("cfgFirebaseUrl").value = state.config.firebaseUrl || "";
-      document.getElementById("cfgBannerTitulo").value = state.config.bannerTitulo;
+      document.getElementById("cfgFirebaseUrl").value = state.config.firebaseUrl || FIREBASE_DB_URL_PADRAO;
+      document.getElementById("cfgBannerTitulo").value = formatarTituloLimpo(state.config.bannerTitulo);
       document.getElementById("cfgBannerDesc").value = state.config.bannerDescricao;
     }
 
@@ -1660,31 +2198,44 @@ Total: R$ ${totalFormatado}`;
       } else if (!logoDigitada && state.config.logoUrl && !state.config.logoUrl.startsWith("data:")) {
         state.config.logoUrl = "";
       }
+
+      const fotoBigNDigitada = document.getElementById("cfgFotoBigNUrl").value.trim();
+      if (fotoBigNDigitada.startsWith("http") || fotoBigNDigitada.startsWith("data:")) {
+        state.config.fotoBigN = fotoBigNDigitada;
+      }
+
+      state.config.faixaAtiva = document.getElementById("cfgFaixaAtiva").value === "true";
+      state.config.faixaCor = document.getElementById("cfgFaixaCor").value === "verde" ? "verde" : "amarelo";
+      state.config.faixaTexto = document.getElementById("cfgFaixaTexto").value.trim() || "BIG N • BIG JOVEM • BIG FOME • BIG GG";
+
       state.config.nomeLoja = document.getElementById("cfgNomeLoja").value.trim() || "Batataria Dois Irmãos";
       state.config.lojaAberta = document.getElementById("cfgLojaAberta").value === "true";
       state.config.whatsapp = higienizarWhatsApp(document.getElementById("cfgWhatsapp").value);
       state.config.chavePix = document.getElementById("cfgPix").value.trim();
-      state.config.taxaEntrega = Number(document.getElementById("cfgTaxa").value || 0);
+      state.config.taxaEntrega = "A combinar";
 
       const precoBigNInput = document.getElementById("cfgPrecoBigN").value.trim();
-      if (precoBigNInput === "" || Number(precoBigNInput) <= 0) {
+      const precoBigNNum = parsePrecoNumero(precoBigNInput);
+      if (precoBigNInput === "" || !Number.isFinite(precoBigNNum) || precoBigNNum <= 0) {
         state.config.precoBigN = "";
       } else {
-        state.config.precoBigN = Number(precoBigNInput);
+        state.config.precoBigN = precoBigNNum;
       }
 
-      const prodBigN = state.produtos.find((p) => p.id === 101 || /^BIG\s*N$/i.test(p.nome));
+      const prodBigN = state.produtos.find((p) => Number(p.id) === 101 || /^BIG\s*N$/i.test(p.nome));
       if (prodBigN) {
         prodBigN.preco = state.config.precoBigN !== "" ? Number(state.config.precoBigN) : 0;
+        if (state.config.fotoBigN) prodBigN.foto = state.config.fotoBigN;
       }
 
-      state.config.seloBigN = document.getElementById("cfgSeloBigN").value.trim() || "⚡ MAIS PEDIDA • BIG N";
+      state.config.seloBigN = document.getElementById("cfgSeloBigN").value.trim() || "MAIS PEDIDA • BIG N";
       state.config.corPrimaria = document.getElementById("cfgCor").value || "#f97316";
       state.config.senhaAdmin = document.getElementById("cfgSenha").value.trim() || "071420";
-      state.config.firebaseUrl = document.getElementById("cfgFirebaseUrl").value.trim().replace(/\/+$/, "");
-      state.config.bannerTitulo = document.getElementById("cfgBannerTitulo").value.trim() || "Batata Big N";
+      state.config.firebaseUrl = document.getElementById("cfgFirebaseUrl").value.trim().replace(/\/+$/, "") || FIREBASE_DB_URL_PADRAO;
+      state.config.bannerTitulo = formatarTituloLimpo(document.getElementById("cfgBannerTitulo").value);
       state.config.bannerDescricao = document.getElementById("cfgBannerDesc").value.trim();
       salvarEstado();
+      iniciarEscutaTempoRealNuvem();
       aplicarTema();
       renderizarCatalogo();
       renderizarAdminProdutos();
@@ -1699,7 +2250,7 @@ Total: R$ ${totalFormatado}`;
       const jsonEmbutido = JSON.stringify(snapshot).replace(/<\/script>/gi, "<\\/script>");
       const markerStart = "// __EMBEDDED_STATE_START__";
       const markerEnd = "// __EMBEDDED_STATE_END__";
-      const blocoInjecao = `${markerStart}\n      const __EMBUTIDO__ = ${jsonEmbutido};\n      if (__EMBUTIDO__ && Array.isArray(__EMBUTIDO__.produtos)) {\n        state.config = { ...state.config, ...(__EMBUTIDO__.config || {}) };\n        state.produtos = __EMBUTIDO__.produtos.map((p) => ({ ...p, categoria: normalizarCategoria(p.categoria) }));\n        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));\n      }\n      ${markerEnd}`;
+      const blocoInjecao = `${markerStart}\n      const __EMBUTIDO__ = ${jsonEmbutido};\n      if (__EMBUTIDO__ && Array.isArray(__EMBUTIDO__.produtos)) {\n        state.config = { ...state.config, ...(__EMBUTIDO__.config || {}) };\n        state.produtos = __EMBUTIDO__.produtos.map(normalizarProduto);\n        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));\n      }\n      ${markerEnd}`;
 
       let htmlAtual = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
       const alvoInit = "iniciarEfeitoBatatasCaindo();";
@@ -1724,7 +2275,7 @@ Total: R$ ${totalFormatado}`;
     aplicarTema();
     renderizarCatalogo();
     atualizarBarraCarrinho();
-    carregarDaNuvemSeDisponivel();
+    iniciarEscutaTempoRealNuvem();
   </script>
 </body>
 </html>
